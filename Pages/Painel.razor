@@ -1,0 +1,133 @@
+@page "/painel"
+@inject UserSession Session
+@inject NavigationManager Navigation
+
+<PageTitle>Painel</PageTitle>
+
+@if (_user is null)
+{
+    <div class="redirecting">Redirecionando...</div>
+}
+else
+{
+    <div class="dashboard">
+
+        <!-- Barra superior -->
+        <header class="topbar">
+            <div class="brand-logo">
+                <span class="logo-mark">◆</span>
+                <span class="logo-text">Nebula</span>
+            </div>
+
+            <div class="topbar-user">
+                @if (!string.IsNullOrEmpty(_user.Picture))
+                {
+                    <img class="avatar-sm" src="@_user.Picture" alt="avatar" referrerpolicy="no-referrer" />
+                }
+                else
+                {
+                    <div class="avatar-sm avatar-fallback">@Initials(_user)</div>
+                }
+                <span class="topbar-name">@DisplayName(_user)</span>
+                <button class="btn-logout" @onclick="Logout">Sair</button>
+            </div>
+        </header>
+
+        <!-- Conteúdo -->
+        <main class="dash-content">
+
+            <div class="welcome">
+                <h1>Olá, @FirstName(_user) 👋</h1>
+                <p>Que bom te ver por aqui. Estes são os dados da sua conta.</p>
+            </div>
+
+            <div class="profile-card">
+                @if (!string.IsNullOrEmpty(_user.Picture))
+                {
+                    <img class="avatar-lg" src="@_user.Picture" alt="avatar" referrerpolicy="no-referrer" />
+                }
+                else
+                {
+                    <div class="avatar-lg avatar-fallback">@Initials(_user)</div>
+                }
+
+                <div class="profile-info">
+                    <h2>@DisplayName(_user)</h2>
+                    <p class="profile-email">@_user.Email</p>
+                </div>
+            </div>
+
+            <div class="data-grid">
+                <div class="data-card">
+                    <span class="data-label">Nome</span>
+                    <span class="data-value">@(string.IsNullOrEmpty(_user.Name) ? "—" : _user.Name)</span>
+                </div>
+                <div class="data-card">
+                    <span class="data-label">E-mail</span>
+                    <span class="data-value">@_user.Email</span>
+                </div>
+                <div class="data-card">
+                    <span class="data-label">Provedor</span>
+                    <span class="data-value">Google</span>
+                </div>
+                <div class="data-card">
+                    <span class="data-label">Status</span>
+                    <span class="data-value status-ok">Autenticado</span>
+                </div>
+            </div>
+        </main>
+    </div>
+}
+
+@code {
+    private GoogleUser? _user;
+
+    protected override void OnInitialized()
+    {
+        _user = Session.CurrentUser;
+
+        // Sem sessão ativa: volta para a tela de login.
+        if (_user is null)
+        {
+            Navigation.NavigateTo("/");
+        }
+    }
+
+    private void Logout()
+    {
+        Session.SignOut();
+        Navigation.NavigateTo("/");
+    }
+
+    private static string DisplayName(GoogleUser user)
+        => string.IsNullOrEmpty(user.Name) ? user.Email : user.Name;
+
+    private static string FirstName(GoogleUser user)
+    {
+        if (!string.IsNullOrEmpty(user.Name))
+        {
+            return user.Name.Split(' ')[0];
+        }
+
+        var at = user.Email.IndexOf('@');
+        return at > 0 ? user.Email[..at] : user.Email;
+    }
+
+    private static string Initials(GoogleUser user)
+    {
+        var source = string.IsNullOrEmpty(user.Name) ? user.Email : user.Name;
+        var parts = source.Split(new[] { ' ', '.', '@' }, StringSplitOptions.RemoveEmptyEntries);
+
+        if (parts.Length == 0)
+        {
+            return "?";
+        }
+
+        if (parts.Length == 1)
+        {
+            return parts[0][..1].ToUpperInvariant();
+        }
+
+        return (parts[0][..1] + parts[1][..1]).ToUpperInvariant();
+    }
+}

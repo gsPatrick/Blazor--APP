@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>BlazorApp - Login com Google</title>
+    <base href="/" />
+    <link rel="stylesheet" href="css/app.css" />
+    <!-- Bundle de CSS isolado gerado pelo Blazor (contém o Login.razor.css) -->
+    <link rel="stylesheet" href="BlazorApp.styles.css" />
+</head>
+
+<body>
+    <div id="app">
+        <div class="loading-splash">Carregando...</div>
+    </div>
+
+    <div id="blazor-error-ui">
+        Ocorreu um erro inesperado.
+        <a href="" class="reload">Recarregar</a>
+        <a class="dismiss">🗙</a>
+    </div>
+
+    <!-- Biblioteca oficial Google Identity Services (GIS) -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <!-- Interop de autenticação -->
+    <script src="js/googleAuth.js"></script>
+    <!-- Runtime do Blazor WebAssembly -->
+    <script src="_framework/blazor.webassembly.js"></script>
+</body>
+
+</html>

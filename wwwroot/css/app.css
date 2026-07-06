@@ -1,0 +1,56 @@
+:root {
+    --bg-base: #0b0e14;
+    --text-color: #e5e7eb;
+    --muted: #9ca3af;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-color);
+    background: var(--bg-base);
+}
+
+.app-main {
+    min-height: 100vh;
+    width: 100%;
+}
+
+.loading-splash {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    color: #e5e7eb;
+    font-size: 1.2rem;
+    background: var(--bg-base);
+}
+
+#blazor-error-ui {
+    background: #2b1a1a;
+    color: #fca5a5;
+    bottom: 0;
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+#blazor-error-ui .reload {
+    color: #93c5fd;
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    position: absolute;
+    right: 0.75rem;
+    top: 0.5rem;
+}
